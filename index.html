@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulation DSM</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="root"><p class="p-24">Chargement de la simulation…</p></div>
+    <noscript>
+      <style>#root { display: none }</style>
+      <div class="p-24">
+        <h1 class="text-title font-bold">Simulation DSM</h1>
+        <p>Cette page a besoin de JavaScript pour rejouer la simulation. En voici le déroulement (rapport, tableau 7).</p>
+        <table class="text-left">
+          <tr><th class="pr-24">instant</th><th class="pr-24">événement observé</th><th>résultat</th></tr>
+          <tr><td class="pr-24">0 s, 0,1 s</td><td class="pr-24">initialisation aléatoire (0..100) ; réplication N5 vers N6</td><td>valeurs de la figure 1</td></tr>
+          <tr><td class="pr-24">10 – 14 s</td><td class="pr-24">N4 lit les cases 0..22 (12..15 en local) et écrit la somme en case 23 chez N6</td><td>somme = 1185, WRITE_ACK de N6</td></tr>
+          <tr><td class="pr-24">20 s</td><td class="pr-24">N1 (case 20) et N2 (case 17) mémorisent le propriétaire</td><td>N6 et N5 (epoch 0)</td></tr>
+          <tr><td class="pr-24">30 – 30,75 s</td><td class="pr-24">N3 lit 5 fois la case 20 ; consec passe de 1/5 à 5/5</td><td>migration de la case 20 vers N3 (epoch 1)</td></tr>
+          <tr><td class="pr-24">50 s</td><td class="pr-24">N1 lit la case 20 en s’adressant à N6 (indice périmé)</td><td>REDIRECT vers N3, valeur lue</td></tr>
+          <tr><td class="pr-24">60 s</td><td class="pr-24">panne franche de N5</td><td>—</td></tr>
+          <tr><td class="pr-24">70 – 75 s</td><td class="pr-24">PING du serveur ; 5 PONG reçus, aucun de N5</td><td>N5 déclaré en panne ; N6 propriétaire de 16..19 (epoch 1)</td></tr>
+          <tr><td class="pr-24">85 – 87,4 s</td><td class="pr-24">N2 interroge N5 (sans réponse), puis le serveur, puis N6</td><td>lecture 87, écriture 97 confirmée par N6</td></tr>
+          <tr><td class="pr-24">120 s</td><td class="pr-24">fin de la simulation</td><td>annuaire et propriétaires cohérents</td></tr>
+        </table>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("./fonts/next.woff2") format("woff2");
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: "Atkinson Mono";
+  src: url("./fonts/mono.woff2") format("woff2");
+  font-weight: 200 800;
+}
+
+/* Une unité = 1 px dans une fenêtre de 1366 × 630. Elle grandit avec la fenêtre. */
+:root {
+  --u: max(0.93px, min(100vw / 1366, 100vh / 630));
+}
+
+/* Le thème de Tailwind est vidé : ni ombre, ni flou, ni arrondi, ni autre couleur. */
+@theme {
+  --*: initial;
+  --spacing: var(--u);
+
+  --font-sans: "Atkinson Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Mono", Consolas, monospace;
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+
+  --text-small: calc(14 * var(--u));
+  --text-body: calc(16 * var(--u));
+  --text-time: calc(26 * var(--u));
+  --text-rule: calc(21 * var(--u));
+  --text-title: calc(30 * var(--u));
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: #fbfaf6;
+  --color-ink: #16191d;
+  --color-ink-2: #3d444c;
+  --color-ink-3: #5d6670;
+  --color-rule-1: #4168c9;
+  --color-rule-2: #961a2c;
+  --color-rule-3: #098265;
+  --color-rule-4: #a76017;
+  --color-wash-1: #e2e8f6;
+  --color-wash-2: #f6e4e7;
+  --color-wash-3: #daece6;
+  --color-wash-4: #f3e6d8;
+  --color-cached: #dddace;
+  --color-down: #6b7077;
+  --color-hairline: #cfcdc3;
+}
+
+@layer base {
+  /* Les états sont des dessins : le contraste élevé de Windows garde la même image. */
+  :root {
+    forced-color-adjust: none;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: calc(2.5 * var(--u)) solid var(--color-ink);
+    outline-offset: calc(2 * var(--u));
+  }
+}

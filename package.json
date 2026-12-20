@@ -1,0 +1,28 @@
+{
+  "name": "dsm-replay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "trace": "node tools/elog2trace.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.engine.json",
+    "build": "npm run typecheck && vite build",
+    "test:node": "node --test \"tests/*.test.ts\"",
+    "test:page": "playwright test",
+    "test": "npm run build && npm run test:node && npm run test:page"
+  },
+  "dependencies": { "cn": "0.5.2", "radix-ui": "1.9.1", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}
