@@ -13,7 +13,7 @@ const nombres = compterParType(trace);
 const total = (f: Filtre) => [...f].reduce((n, m) => n + nombres[m], 0);
 const AUCUN: Filtre = new Set();
 
-/** Les 18 types du tableau 6, avec le nombre de messages de chacun. */
+/** Les 18 types de messages, avec le nombre de messages de chacun. */
 export const Filter = memo(function Filter({ filtre, filtrer }: { filtre: Filtre; filtrer: (f: Filtre) => void }) {
   const basculer = (m: MessageType) => {
     const f = new Set(filtre);

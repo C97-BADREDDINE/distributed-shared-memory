@@ -21,8 +21,8 @@ interface Textes {
   /** Couleur de la flèche du titre. */
   fleche: string;
   regle: string;
-  ou: string;
-  citation: string;
+  sujet: string;
+  explication: string;
 }
 
 const lignes = md.split(/\r?\n/);
@@ -31,12 +31,16 @@ const tableau = (nombre: number) =>
 const ms = (s: string) => Math.round(Number(s.replace(",", ".")) * 1000);
 const REGLES: Record<string, string> = { Masquage: "Masquage de panne", scénario: "Scénario" };
 
-const citations = new Map(
-  tableau(3).filter(([, ou]) => /^(§|tableau)/.test(ou!)).map(([cle, ou, texte]) => [cle!, { ou: `rapport, ${ou}`, citation: texte! }]),
+const SUJETS: Record<string, string> = {
+  "Règle 1": "lecture et écriture", "Règle 2": "cache et invalidation", "Règle 3": "migration de propriété", Masquage: "réplication et reprise",
+};
+
+const explications = new Map(
+  tableau(2).filter(([cle]) => cle !== "clé" && /^[a-z_]+\d*$/.test(cle!)).map(([cle, texte]) => [cle!, texte!]),
 );
 function explication(s: string) {
   const [regle, cle] = s.split(", ") as [string, string];
-  return { regle: REGLES[regle] ?? regle, ...citations.get(cle)! };
+  return { regle: REGLES[regle] ?? regle, sujet: SUJETS[regle] ?? "", explication: explications.get(cle)! };
 }
 
 // "## d1 : N4 additionne…", et les lignes qui suivent jusqu'au titre suivant.
@@ -139,8 +143,8 @@ function lire(page: Page, instants: number[], enLecture: boolean) {
           phrase: propre(p.at(-1)!.textContent),
           fleche: titre.querySelector("path")?.getAttribute("stroke") ?? "",
           regle: propre(regle?.querySelector(".font-bold")?.textContent),
-          ou: propre(regle?.querySelector("h2 span:last-child")?.textContent),
-          citation: propre(regle?.querySelector("p")?.textContent),
+          sujet: propre(regle?.querySelector("[data-sujet]")?.textContent),
+          explication: propre(regle?.querySelector("p")?.textContent),
         };
         // Le titre et les champs sur une ligne, la phrase sur deux au plus, tout dans sa colonne.
         const fautes: [boolean, string][] = [
@@ -169,7 +173,7 @@ test.beforeEach(async ({ page }) => {
 test("le brouillon est lu en entier", () => {
   expect(ecrites.size).toBe(127 - 72 + 4 + 2);
   expect(silences.size).toBe(11);
-  expect(citations.size).toBe(29);
+  expect(explications.size).toBe(29);
   expect(commune).toHaveLength(3);
 });
 
@@ -203,7 +207,7 @@ test("les 11 silences ont le texte du brouillon, sans règle", async ({ page }) 
       entete: s.from === 0 ? "état initial" : "aucun message",
       titre: ecrit.titre, champs: "", phrase: ecrit.phrase, fleche: "",
       // À l'ouverture, la liste des touches prend la place de la règle.
-      regle: s.from === 0 ? "Espace" : "", ou: "", citation: "",
+      regle: s.from === 0 ? "Espace" : "", sujet: "", explication: "",
     }] as const;
   });
   const { textes, debordements } = await lire(page, milieux.map(([t]) => t), false);

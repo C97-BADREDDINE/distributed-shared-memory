@@ -147,7 +147,7 @@ test("cibles d'au moins 24 px, à la plus petite échelle", async ({ page }) => 
   await verifier();
   expect(vues[0]).toBeGreaterThan(175 + 15);
   expect(vues[2]).toBeGreaterThan(175 + 128);
-  expect(vues[3]).toBe(38);
+  expect(vues[3]).toBe(35);
 });
 
 for (const [largeur, hauteur, zoom] of [[1536, 827, 2.5], [1920, 1080, 4]] as const) {

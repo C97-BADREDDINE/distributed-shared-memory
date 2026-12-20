@@ -50,7 +50,7 @@ export function App() {
   /** Vrai après un passage par Repères : la simulation reprend alors le clavier sur son lien. */
   const passee = useRef(false);
   useEffect(() => {
-    document.title = reperes ? "Repères – Simulation DSM" : "Simulation DSM";
+    document.title = reperes ? "Le projet – Simulation DSM" : "Simulation DSM";
     if (reperes) {
       passee.current = true;
       return;

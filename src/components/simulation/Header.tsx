@@ -61,7 +61,7 @@ const Reperages = memo(function Reperages({ partir }: { partir: () => void }) {
         className="absolute z-1 text-small leading-none underline underline-offset-4 before:absolute before:inset-x-0 before:-inset-y-6 before:content-['']"
         style={{ right: u(2), top: u(47) }}
       >
-        Repères : règles, messages, questions
+        Le projet : problème, solution, messages
       </a>
     </>
   );

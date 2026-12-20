@@ -105,7 +105,7 @@ export function decrire(trace: Trace, etat: SimState, s: Selection): Description
   return decrireEvenements(trace, s.n);
 }
 
-/** Champs que le tableau 6 du rapport donne pour utiles. La case est déjà dans le titre. */
+/** Champs utiles de chaque type de message. La case est déjà dans le titre. */
 export const UTILES: Record<MessageType, (keyof MessageFields)[]> = {
   DIR_REQ: ["reqId"], DIR_REP: ["ownerId", "epoch"],
   DIR_UPDATE: ["ownerId", "epoch"], DIR_UPDATE_ACK: ["ownerId", "epoch"],

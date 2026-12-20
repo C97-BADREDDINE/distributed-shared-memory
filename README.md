@@ -1,27 +1,38 @@
-# DSM Replay
+# Mémoire partagée distribuée
 
-Rejoue pas à pas, dans le navigateur, une simulation de mémoire partagée distribuée (DSM) enregistrée sous OMNeT++.
+Une mémoire partagée distribuée (DSM) donne à plusieurs machines l’illusion d’une mémoire commune, alors qu’elles n’échangent que des messages. Ce site rejoue, message par message, la simulation OMNeT++ d’un protocole DSM : un serveur, six nœuds et 24 cases partagées.
 
-Migration de la case 20 vers N3, à 30,6 s :
+## Le problème et la réponse du protocole
 
-![Diagramme circulaire et mémoire à 30,6 s](docs/migration.png)
+| Problème | Réponse |
+|---|---|
+| **Trouver la donnée.** Une case n’est accessible directement que chez son propriétaire. | Le serveur tient l’annuaire des propriétaires. Le nœud l’interroge, puis s’adresse au propriétaire. |
+| **Garder des copies justes.** Une copie locale devient fausse dès que la case est modifiée ailleurs. | Avant d’écrire, le propriétaire invalide toutes les copies et attend les accusés de réception. |
+| **Rapprocher la donnée.** Un nœud qui utilise sans cesse une case distante paie le trajet à chaque accès. | Après cinq accès consécutifs, la propriété migre vers ce nœud. Les requêtes périmées sont redirigées. |
+| **Survivre à une panne.** Les cases d’un nœud arrêté deviennent inaccessibles. | N5 réplique ses cases sur N6. Le serveur détecte la panne et promeut N6. |
 
-N6 remplace N5 en panne, à 75,1 s :
+## Ce que montre le site
 
-![Diagramme circulaire et mémoire à 75,1 s](docs/reprise.png)
+- Les 168 messages de la simulation, en lecture continue ou pas à pas, en avant et en arrière.
+- L’annuaire et la mémoire des six nœuds à chaque instant.
+- La règle appliquée et une explication à chaque étape.
+- Un journal, un filtre par type de message et un inspecteur.
+
+## Utilisation
+
+```
+npm install --ignore-scripts
+npm run build
+```
+
+Ouvrir ensuite `dist/index.html` par double-clic : il ne dépend d’aucun autre fichier. Ajouter `#t=30.6` à l’adresse ouvre un instant précis.
 
 | Commande | Effet |
 |---|---|
-| `npm install --ignore-scripts` | Installe les outils, une seule fois |
 | `npm run dev` | Ouvre le site pendant le développement |
-| `npm run build` | Vérifie les types, puis écrit `dist/index.html` |
 | `npm test` | Construit, puis lance tous les tests |
-| `npx playwright test pages.spec explore.spec reperes.spec --update-snapshots=all` | Refait les 49 images de référence, à regarder une par une ensuite |
+| `npx playwright test pages.spec explore.spec reperes.spec --update-snapshots=all` | Crée les images de référence, propres à chaque ordinateur |
 
-Pour montrer le site : ouvrir `dist/index.html` par double-clic. Il ne dépend d'aucun autre fichier.
+Le moteur de simulation (`src/engine`) est en TypeScript pur, sans dépendance à l’interface React. L’état affiché est vérifié après chacun des 179 événements enregistrés.
 
-Pour ouvrir un instant précis : ajouter `#t=30.6` à l'adresse.
-
-Les images de `tests/references` ne sont comparables que sur l'ordinateur qui les a faites : elles ne sont pas dans ce dépôt. Après un clonage, la commande ci-dessus les crée.
-
-Certains tests comparent le site au brouillon des légendes et à l'enregistrement d'origine, dans deux dossiers voisins, `checkpoint-3` et `recording`, qui ne sont pas dans ce dépôt. Sans eux, ces tests échouent ; le site se construit et fonctionne normalement.
+Certains tests ont besoin de l’enregistrement d’origine et des textes de référence, qui ne sont pas dans ce dépôt. Sans eux, ces tests échouent ; le site se construit et fonctionne normalement.

@@ -168,7 +168,7 @@ test("toutes les commandes marchent sans souris", async ({ page }) => {
     );
   }
   expect(ordre).toEqual([
-    "Repères : règles, messages, questions", "Diagramme", "Serveur", "réplication", "d1", "tHint", "d2", "d3", "panne", "d4", "reprise", "dTest",
+    "Le projet : problème, solution, messages", "Diagramme", "Serveur", "réplication", "d1", "tHint", "d2", "d3", "panne", "d4", "reprise", "dTest",
     "Étape précédente", "Lecture", "Étape suivante", "vitesse", "Instant",
   ]);
   const curseur = page.getByRole("slider", { name: "Instant" });

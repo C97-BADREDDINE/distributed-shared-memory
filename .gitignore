@@ -2,3 +2,8 @@ node_modules/
 dist/
 test-results/
 tests/references/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { captions, loadTrace } from "../src/data/index.ts";
-import { MESSAGES, QUESTIONS, REGLES_CITEES, SCENARIO } from "../src/data/reperes.ts";
+import { MESSAGES, PROBLEMES, SCENARIO, SOLUTIONS } from "../src/data/reperes.ts";
 import { stateAt } from "../src/engine/state.ts";
 import { stepsOf } from "../src/engine/steps.ts";
 import { MODULES, NODES } from "../src/engine/types.ts";
@@ -59,7 +59,7 @@ test("les cas annoncés comme absents de la simulation le sont", () => {
   assert.ok(!trace.events.some((e) => /invalidateTimeout/i.test(e.type)));
 });
 
-test("le tableau des messages : numéros croissants, champs du tableau 6 du rapport", () => {
+test("le tableau des messages : numéros croissants, champs utiles", () => {
   const lignes = messagesDe(trace);
   const numeros = lignes.map((l) => MESSAGES[l.type][0]);
   assert.deepEqual(numeros, [1, 2, 3, 4, 10, 11, 12, 13, 20, 21, 30, 31, 32, 40, 41, 42, 50, 51]);
@@ -73,7 +73,7 @@ test("le tableau des messages : numéros croissants, champs du tableau 6 du rapp
 
 test("chaque lien d'une règle mène à un moment où elle s'applique", () => {
   const debuts = new Map(captions.chapters.map((c) => [c.name, trace.chapters.find((x) => x.id === c.id)!]));
-  for (const { regle, moments } of REGLES_CITEES) {
+  for (const { regle, moments } of SOLUTIONS) {
     for (const [nom, t] of moments) {
       const c = debuts.get(nom)!;
       assert.ok(c.from <= t && t <= c.to, `${nom}, ${t}`);
@@ -82,9 +82,8 @@ test("chaque lien d'une règle mène à un moment où elle s'applique", () => {
       assert.equal(pas.why, regle, `${nom}, ${t}`);
     }
   }
-  for (const [nom, t] of QUESTIONS.flatMap((q) => q.moments)) {
-    assert.ok(debuts.get(nom)!.from <= t && t <= debuts.get(nom)!.to && instants.includes(t));
-  }
+  // À chaque problème répond une solution, dans le même ordre.
+  assert.deepEqual(PROBLEMES.map((x) => x.regle), SOLUTIONS.map((x) => x.regle));
 });
 
 test("réseau : les nombres ne touchent ni les modules ni les autres nombres", () => {
@@ -102,7 +101,7 @@ test("réseau : les nombres ne touchent ni les modules ni les autres nombres", (
   });
 });
 
-test("sans JavaScript, la page donne le même tableau 7", () => {
+test("sans JavaScript, la page donne le même déroulement", () => {
   const html = readFileSync(join(import.meta.dirname, "..", "index.html"), "utf8");
   const lignes = [...html.matchAll(/<tr><td.*<\/tr>/g)].map((l) => [...l[0].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map((c) => c[1]));
   assert.deepEqual(

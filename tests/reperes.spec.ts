@@ -84,7 +84,7 @@ test("chaque lien de Repères ouvre son instant", async ({ page }) => {
       if (main.dataset.t !== t || main.getBoundingClientRect().height === 0 || document.querySelector("[data-reperes]")) r.push(`${t} : pas ouvert`);
       await aller(() => (location.hash = "reperes"));
     }
-    if (nombre !== 1 + 10 + 6 + 18 + 3) r.push(`${nombre} liens`);
+    if (nombre !== 1 + 10 + 6 + 18) r.push(`${nombre} liens`);
     return r;
   });
   expect(fautes).toEqual([]);
@@ -112,9 +112,9 @@ test("aller à Repères et revenir garde l'instant, l'onglet, le filtre et l'ins
   const contenu = () => simulation(page).evaluate((e) => e.innerHTML);
   const [avant, texteAvant] = [await page.screenshot(), await contenu()];
   for (const retour of ["lien", "navigateur"]) {
-    await page.getByRole("link", { name: /^Repères/ }).press("Enter");
-    await expect(page.getByRole("heading", { name: "Repères", level: 1 })).toBeFocused();
-    await expect(page).toHaveTitle("Repères – Simulation DSM");
+    await page.getByRole("link", { name: /^Le projet/ }).press("Enter");
+    await expect(page.getByRole("heading", { name: "Mémoire partagée distribuée", level: 1 })).toBeFocused();
+    await expect(page).toHaveTitle("Le projet – Simulation DSM");
     await expect(simulation(page)).toBeHidden();
     // Espace fait défiler Repères, sans lancer la lecture.
     await page.keyboard.press("Space");
@@ -126,7 +126,7 @@ test("aller à Repères et revenir garde l'instant, l'onglet, le filtre et l'ins
     await expect(simulation(page)).toHaveAttribute("data-t", "30575");
     await expect(page).toHaveTitle("Simulation DSM");
     await expect(page.getByRole("tab", { name: "Filtre : 17 types sur 18" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("link", { name: /^Repères/ })).toBeFocused();
+    await expect(page.getByRole("link", { name: /^Le projet/ })).toBeFocused();
     await lacher();
     expect(await contenu(), `même contenu au retour par le ${retour}`).toBe(texteAvant);
     // Le navigateur ne lisse pas toujours les bords de la même façon : quelques pixels changent de 5 sur 255.
@@ -138,7 +138,7 @@ test("ouvrir Repères arrête la lecture, et le retour reprend au même instant"
   await ouvrir(page, 30560);
   await page.getByRole("button", { name: "Lecture" }).click();
   await expect(simulation(page)).not.toHaveAttribute("data-t", "30560");
-  await page.getByRole("link", { name: /^Repères/ }).click();
+  await page.getByRole("link", { name: /^Le projet/ }).click();
   await expect(simulation(page)).toHaveAttribute("data-statut", "paused");
   const t = await simulation(page).getAttribute("data-t");
   await page.goBack();
@@ -228,7 +228,7 @@ test("polices illisibles : la page s'ouvre avec celles du système, sans nom hor
 
 test.describe("sans JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("une phrase l'explique, avec le tableau 7", async ({ page }) => {
+  test("une phrase l'explique, avec le déroulement", async ({ page }) => {
     await page.goto(adresse);
     await expect(page.locator("noscript p")).toBeVisible();
     await expect(page.locator("noscript p")).toContainText("Cette page a besoin de JavaScript");

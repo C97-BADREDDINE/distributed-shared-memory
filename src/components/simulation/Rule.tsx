@@ -22,23 +22,22 @@ export const Rule = memo(function Rule({ scene, rangs, groupe }: { scene: Scene;
       aria-label="Explication" data-regle="" className="absolute"
       style={{ left: u(REGLE_X), top: u(rangs.legende + 3), width: u(DROITE - REGLE_X) }}
     >
-      {scene.pas ? <Citation scene={scene} groupe={groupe} /> : <Touches />}
+      {scene.pas ? <Texte scene={scene} groupe={groupe} /> : <Touches />}
     </section>
   );
 });
 
-function Citation({ scene, groupe }: { scene: Scene; groupe: boolean }) {
+function Texte({ scene, groupe }: { scene: Scene; groupe: boolean }) {
   const regle = regleDe(scene);
-  const cle = groupe ? "fast" : legendeDe(scene).quote;
-  const { where, text } = captions.quotes[cle as keyof typeof captions.quotes];
+  const cle = groupe ? "fast" : legendeDe(scene).explanation;
   return (
     <>
       <h2 className="flex items-center gap-8 leading-[1.2]">
         {regle && <span className={`size-18 ${REGLES[regle].fond}`} />}
         <span className="text-rule font-bold">{regle ? REGLES[regle].nom : "Scénario"}</span>
-        <span className="pl-4 text-ink-3">rapport, {where}</span>
+        {regle && <span data-sujet="" className="pl-4 text-ink-3">{REGLES[regle].sujet}</span>}
       </h2>
-      <p className="pt-3">{text}</p>
+      <p className="pt-3">{captions.explanations[cle as keyof typeof captions.explanations]}</p>
     </>
   );
 }

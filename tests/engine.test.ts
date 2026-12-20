@@ -65,7 +65,7 @@ test("127 pas et 11 silences, chacun avec sa phrase", () => {
   assert.deepEqual(captions.steps.map((p) => p.t), pas.map((p) => p.t));
   assert.equal(silencesOf(trace).length, 11);
   assert.deepEqual(captions.silences.map(({ from, to }) => ({ from, to })), silencesOf(trace));
-  for (const p of captions.steps) assert.ok(p.quote in captions.quotes, p.quote);
+  for (const p of captions.steps) assert.ok(p.explanation in captions.explanations, p.explanation);
 });
 
 test("messages en route", () => {

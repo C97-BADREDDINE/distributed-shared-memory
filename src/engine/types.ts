@@ -10,7 +10,7 @@ export const NODES = ["N1", "N2", "N3", "N4", "N5", "N6"] as const satisfies rea
 export const MODULES = ["S", ...NODES] as const satisfies readonly ModuleId[];
 export const CASES = 24;
 
-/** Les 18 types du tableau 6 du rapport. */
+/** Les 18 types de messages du protocole. */
 export const MESSAGE_TYPES = [
   "DIR_REQ", "DIR_REP", "DIR_UPDATE", "DIR_UPDATE_ACK",
   "READ_REQ", "READ_REPLY", "WRITE_REQ", "WRITE_ACK",

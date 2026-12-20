@@ -41,6 +41,14 @@ test("la recherche de décor interdit détecte chaque cas", () => {
   exemples.forEach((e, i) => assert.ok(fautes(e).includes(interdits[i]![0]), e));
 });
 
+test("le site se présente comme un projet : aucun renvoi à un rapport ni à un énoncé", () => {
+  const scolaire = /§|\brapport\b|énoncé|questions? de réflexion|\bTP\b|devoir/i;
+  assert.ok(scolaire.test("rapport, § 7"));
+  for (const f of [...source, join(racine, "index.html"), join(racine, "README.md")]) {
+    assert.equal(scolaire.exec(lire(f))?.[0], undefined, f);
+  }
+});
+
 // Empreintes des noms des auteurs et du compte Windows : les noms ne sont pas écrits ici.
 const noms = new Set([
   "f13548327829d4eb6148dc12c6c55ed89ca86f2d9a5c6234e57835d2377d8694",

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ETATS, MESSAGES, PROVENANCE, QUESTIONS, REGLES_CITEES, SCENARIO } from "../../data/reperes.ts";
+import { ETATS, MESSAGES, PROBLEMES, PROJET, PROVENANCE, SCENARIO, SOLUTIONS } from "../../data/reperes.ts";
 import { trace } from "../../data/site.ts";
 import { adresseDe, messagesDe, secondes } from "../../layout/reperes.ts";
 import { Arrow } from "../arrow.tsx";
@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { Network } from "./Network.tsx";
 
 const p = trace.params;
-/** Tableau 1. */
+/** Réglages de la simulation enregistrée. */
 const PARAMETRES: [string, string][] = [
   ["K", String(p.K)], ["d1", secondes(p.d1!)], ["tHint", secondes(p.tHint!)],
   ["d2", secondes(p.d2!)], ["d3", secondes(p.d3!)], ["tCrash", secondes(p.tCrash!)],
@@ -32,11 +32,52 @@ export function Reperes({ t, arrivee }: { t: number; /** Faux si la page s'est o
   return (
     <main data-reperes="" className="mx-auto max-w-1366 px-24 pb-40">
       <header className="flex flex-wrap items-baseline justify-between gap-x-24 pt-20 pb-18">
-        <h1 ref={titre} tabIndex={-1} className="text-title leading-[1.15] font-bold outline-none">Repères</h1>
+        <h1 ref={titre} tabIndex={-1} className="text-title leading-[1.15] font-bold outline-none">Mémoire partagée distribuée</h1>
         <Lien href={adresseDe(Math.floor(t))}>Retour à la simulation</Lien>
       </header>
 
-      <Section titre="Réseau" source="rapport, § 2">
+      <Section titre="Projet">
+        <div className="grid max-w-1050 gap-10">
+          {PROJET.map((texte) => <p key={texte}>{texte}</p>)}
+        </div>
+      </Section>
+
+      <Section titre="Problème">
+        <ul className="grid gap-14">
+          {PROBLEMES.map((x) => (
+            <li key={x.titre} data-probleme={x.regle} className="grid gap-x-20 gap-y-4 min-[900px]:grid-cols-[calc(220*var(--u))_1fr]">
+              <h3 className="flex items-baseline gap-10 font-bold">
+                <span className={`size-16 shrink-0 translate-y-2 ${REGLES[x.regle].fond}`} />
+                {x.titre}
+              </h3>
+              <p>{x.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section titre="Solution">
+        <ul className="grid gap-18">
+          {SOLUTIONS.map((r) => (
+            <li
+              key={r.regle} data-solution={r.regle}
+              className="grid gap-x-20 gap-y-4 min-[900px]:grid-cols-[calc(220*var(--u))_1fr_calc(230*var(--u))]"
+            >
+              <div className="flex items-baseline gap-10">
+                <span className={`size-16 shrink-0 translate-y-2 ${REGLES[r.regle].fond}`} />
+                <div>
+                  <h3 className="font-bold">{REGLES[r.regle].nom}</h3>
+                  <p className="text-small text-ink-2">{REGLES[r.regle].sujet}</p>
+                </div>
+              </div>
+              <p>{r.texte}</p>
+              <div className="-mt-3"><Moments moments={r.moments} /></div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section titre="Réseau">
         <div className="flex flex-wrap gap-x-56 gap-y-20">
           <div className="max-w-full overflow-x-auto">
             <Network />
@@ -59,7 +100,7 @@ export function Reperes({ t, arrivee }: { t: number; /** Faux si la page s'est o
         </div>
       </Section>
 
-      <Section titre="Scénario" source="rapport, tableau 7">
+      <Section titre="Scénario">
         <Defile>
           <Table className="w-full min-w-900" data-scenario="">
             <TableHeader className="sr-only">
@@ -91,28 +132,7 @@ export function Reperes({ t, arrivee }: { t: number; /** Faux si la page s'est o
         ))}
       </Section>
 
-      <Section titre="Règles" source="rapport, § 1.1 et 8.1">
-        <ul className="grid gap-18">
-          {REGLES_CITEES.map((r) => (
-            <li
-              key={r.regle} data-citee={r.regle}
-              className="grid gap-x-20 gap-y-4 min-[900px]:grid-cols-[calc(220*var(--u))_1fr_calc(230*var(--u))]"
-            >
-              <div className="flex items-baseline gap-10">
-                <span className={`size-16 shrink-0 translate-y-2 ${REGLES[r.regle].fond}`} />
-                <div>
-                  <h3 className="font-bold">{REGLES[r.regle].nom}</h3>
-                  {r.sujet && <p className="text-small text-ink-2">{r.sujet}</p>}
-                </div>
-              </div>
-              <p>{r.citation}</p>
-              <div className="-mt-3"><Moments moments={r.moments} /></div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section titre="États d’une case" source="rapport, tableaux 3 et 4">
+      <Section titre="États d’une case">
         <dl className="grid gap-y-10">
           {ETATS.map(({ etat, sens }) => (
             <div key={etat} className="grid gap-x-20 min-[900px]:grid-cols-[calc(220*var(--u))_1fr]">
@@ -128,7 +148,7 @@ export function Reperes({ t, arrivee }: { t: number; /** Faux si la page s'est o
         </dl>
       </Section>
 
-      <Section titre="Messages" source="rapport, tableau 6">
+      <Section titre="Messages">
         <Defile>
           <Table className="w-full min-w-1020 text-small" data-messages="">
             <TableHeader className="text-ink-3">
@@ -161,39 +181,17 @@ export function Reperes({ t, arrivee }: { t: number; /** Faux si la page s'est o
           </Table>
         </Defile>
       </Section>
-
-      <Section titre="Questions de réflexion" source="rapport, § 10">
-        <ol className="grid gap-18">
-          {QUESTIONS.map((q, i) => (
-            <li key={q.titre} className="grid grid-cols-[calc(30*var(--u))_1fr]">
-              <span className="font-bold">{"abc"[i]})</span>
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-18">
-                  <h3 className="font-bold">{q.titre}</h3>
-                  <span className="text-small text-ink-2">{q.simule}</span>
-                  <Moments moments={q.moments} />
-                </div>
-                <p>{q.citation}</p>
-                <p className="text-ink-2">{q.reponse}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
     </main>
   );
 }
 
-function Section({ titre, source, children }: { titre: string; source: string; children: ReactNode }) {
+function Section({ titre, children }: { titre: string; children: ReactNode }) {
   return (
     <section
       aria-label={titre}
       className="grid gap-x-20 gap-y-12 border-t border-hairline py-16 min-[900px]:grid-cols-[calc(190*var(--u))_minmax(0,1fr)]"
     >
-      <div>
-        <h2 className="text-rule leading-[1.2] font-bold">{titre}</h2>
-        <p className="text-small text-ink-3">{source}</p>
-      </div>
+      <h2 className="text-rule leading-[1.2] font-bold">{titre}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
