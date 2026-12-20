@@ -153,7 +153,7 @@ test("filtre : 34 messages, flèches grises sans nom, traits pâles, pas sautés
   await expect(page.getByRole("tab", { name: "Filtre : 2 types sur 18" })).toBeVisible();
   await expect(page.locator("[data-nom]")).toHaveText(["INVALIDATE(17)"]);
   await expect(page.locator("[data-fleche][data-cochee=true]")).toHaveCount(1);
-  expect(await page.locator("[data-fleche][data-cochee=false]").count()).toBeGreaterThan(3);
+  await expect(page.locator("[data-fleche][data-cochee=false]")).toHaveCount(2);
   await expect(page.locator("[data-trait=coche]")).toHaveCount(4);
   await expect(page.locator("[data-trait=pale]")).toHaveCount(113);
   await page.keyboard.press("Control+Home");
@@ -242,9 +242,11 @@ test("souris : flèche, nom de message et message ignoré", async ({ page }) => 
   await expect(inspecteur(page)).toContainText("85,050 s, ignoré");
   await expect(page.locator("[data-choisie]")).toHaveCount(1);
   await page.getByRole("button", { name: "Fermer" }).click();
-  await page.locator("[data-fleche='INVALIDATE N6 N1']").click({ force: true });
+  // Une flèche passée reste cliquable, sans changer d'instant.
+  await ouvrir(page, 75150);
+  await page.locator("[data-fleche='INVALIDATE N6 N4']").click({ force: true });
   await expect(inspecteur(page)).toContainText("INVALIDATE(16..19)");
-  await aT(page, 85050);
+  await aT(page, 75150);
 });
 
 const VUES: [string, number, (page: Page) => Promise<void>][] = [

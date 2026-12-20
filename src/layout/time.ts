@@ -16,31 +16,6 @@ function abscisse(troncons: readonly Troncon[], t: number): number {
   return s.to === s.from ? (s.x0 + s.x1) / 2 : s.x0 + ((s.x1 - s.x0) * (t - s.from)) / (s.to - s.from);
 }
 
-export const COLONNE = 60;
-export const COLONNE_SILENCE = 66;
-
-export interface Bande {
-  x(t: number): number;
-  /** Instants écrits en haut du diagramme. */
-  instants: number[];
-  silences: Silence[];
-}
-/** Bande de temps du diagramme : elle glisse vers la gauche, sans jamais changer. */
-export function bandeDe(trace: Trace): Bande {
-  const silences = silencesOf(trace);
-  const debuts = new Set(silences.map((s) => s.from));
-  const instants = [0, ...stepsOf(trace).map((p) => p.t)];
-  const troncons: Troncon[] = [];
-  let x = 0;
-  [...instants, trace.end].slice(1).forEach((to, i) => {
-    const from = instants[i]!;
-    const x1 = x + (debuts.has(from) ? COLONNE_SILENCE : COLONNE);
-    troncons.push({ from, to, x0: x, x1 });
-    x = x1;
-  });
-  return { x: (t) => abscisse(troncons, t), instants, silences };
-}
-
 export const BARRE_X = 150;
 /** À cette distance d'un pas, la poignée s'y pose. */
 const AIMANT = 3;

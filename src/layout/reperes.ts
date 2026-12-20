@@ -2,6 +2,7 @@
 import { MESSAGE_TYPES, MODULES } from "../engine/types.ts";
 import type { MessageType, ModuleId, Trace } from "../engine/types.ts";
 import { UTILES } from "./inspect.ts";
+import { boiteDe } from "./rows.ts";
 
 export interface Lien {
   a: ModuleId;
@@ -23,7 +24,6 @@ export function liensDe(trace: Trace): Lien[] {
 }
 
 export const RESEAU = { largeur: 420, hauteur: 350 };
-export const boiteDe = (m: ModuleId): [largeur: number, hauteur: number] => (m === "S" ? [84, 30] : [40, 30]);
 export const PLACES: Record<ModuleId, [x: number, y: number]> = {
   S: [216, 20], N1: [77, 79], N6: [355, 79], N2: [43, 213], N5: [389, 213], N3: [139, 321], N4: [293, 321],
 };

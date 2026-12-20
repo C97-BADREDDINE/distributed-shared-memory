@@ -95,7 +95,7 @@ export function Simulation({
         </TabsContent>
       </Tabs>
       <Memory
-        scene={scene} rangs={r} regle={regleDe(scene)} trait={onglet === "diagramme"}
+        scene={scene} rangs={r} regle={regleDe(scene)}
         selection={selection} inspecter={inspecter}
       />
       <Caption scene={scene} rangs={r} groupe={groupe} />

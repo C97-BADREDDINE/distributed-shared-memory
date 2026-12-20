@@ -7,7 +7,8 @@ import { MESSAGES, QUESTIONS, REGLES_CITEES, SCENARIO } from "../src/data/repere
 import { stateAt } from "../src/engine/state.ts";
 import { stepsOf } from "../src/engine/steps.ts";
 import { MODULES, NODES } from "../src/engine/types.ts";
-import { boiteDe, etiquettesDe, liensDe, messagesDe, PLACES } from "../src/layout/reperes.ts";
+import { etiquettesDe, liensDe, messagesDe, PLACES } from "../src/layout/reperes.ts";
+import { boiteDe } from "../src/layout/rows.ts";
 
 const trace = loadTrace();
 const fin = stateAt(trace, trace.end);

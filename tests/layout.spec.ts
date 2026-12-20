@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { loadTrace } from "../src/data/index.ts";
 import { silencesOf, stepsOf } from "../src/engine/steps.ts";
+import { placesDe } from "../src/layout/cercle.ts";
 import { flechesDe, nomDe } from "../src/layout/labels.ts";
 import { rangs } from "../src/layout/rows.ts";
-import { bandeDe } from "../src/layout/time.ts";
 import { ouvrir } from "./open.ts";
 
 const trace = loadTrace();
@@ -13,7 +13,7 @@ const instants = [0, ...pas, ...silencesOf(trace).map((s) => (s.from + s.to) / 2
 
 // Noms qui doivent être écrits quand le message arrive.
 const attendus: Record<number, string[]> = {};
-for (const f of flechesDe(trace, rangs(630), bandeDe(trace))) {
+for (const f of flechesDe(trace, placesDe(rangs(630)))) {
   const nom = nomDe(f.type, f.cases);
   const liste = (attendus[f.t] ??= []);
   if (!liste.includes(nom)) liste.push(nom);

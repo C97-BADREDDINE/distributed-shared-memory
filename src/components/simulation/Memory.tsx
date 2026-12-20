@@ -5,7 +5,7 @@ import { eventsUpTo, stateAfter } from "../../engine/state.ts";
 import { MODULES, NODES } from "../../engine/types.ts";
 import type { CaseState, RuleId } from "../../engine/types.ts";
 import type { Selection } from "../../layout/inspect.ts";
-import { CASE_LARGEUR, caseX, ENTETE_Y, HAUT, MAINTENANT, PAGE, suites } from "../../layout/rows.ts";
+import { CASE_LARGEUR, caseX, ENTETE_Y, HAUT, MEMOIRE_X, PAGE, suites } from "../../layout/rows.ts";
 import type { Rangs } from "../../layout/rows.ts";
 import type { Scene } from "../../layout/scene.ts";
 import { Cell } from "./Cell.tsx";
@@ -43,11 +43,9 @@ const placeDe = (s: Selection | null): Place | null =>
 
 /** Annuaire et mémoire des six nœuds. Redessinée seulement quand la scène ou l'inspection change. */
 export const Memory = memo(function Memory({
-  scene, rangs, regle, trait, selection, inspecter,
+  scene, rangs, regle, selection, inspecter,
 }: {
   scene: Scene; rangs: Rangs; regle: RuleId | null;
-  /** Le trait « maintenant » n'a de sens qu'à côté du diagramme. */
-  trait: boolean;
   selection: Selection | null; inspecter: (s: Selection) => void;
 }) {
   const [active, setActive] = useState<Place>([0, 0]);
@@ -77,7 +75,7 @@ export const Memory = memo(function Memory({
     } else return;
     e.preventDefault();
   };
-  const zoneNom = (r: number) => ({ x: MAINTENANT + 4, y: y[MODULES[r]!] - cellule / 2, width: 70, height: cellule });
+  const zoneNom = (r: number) => ({ x: MEMOIRE_X + 4, y: y[MODULES[r]!] - cellule / 2, width: 70, height: cellule });
   const zoneCase = (r: number, c: number) => ({
     x: caseX(c) - CASE_LARGEUR / 2, y: y[MODULES[r]!] - cellule / 2, width: CASE_LARGEUR, height: cellule,
   });
@@ -85,7 +83,7 @@ export const Memory = memo(function Memory({
 
   return (
     <Plan
-      x={MAINTENANT} y={SOMMET} w={PAGE - MAINTENANT} h={bas + 4 - SOMMET} role="grid"
+      x={MEMOIRE_X} y={SOMMET} w={PAGE - MEMOIRE_X} h={bas + 4 - SOMMET} role="grid"
       titre="Mémoire partagée : annuaire et nœuds" onKeyDown={surTouche}
     >
       {regle &&
@@ -95,8 +93,6 @@ export const Memory = memo(function Memory({
             fill={PALE[regle]}
           />
         ))}
-      {trait && <rect x={MAINTENANT} y={HAUT + 2} width={2.5} height={bas - HAUT - 2} fill={ENCRE} />}
-      {trait && <Texte x={MAINTENANT + 5} y={77}>maintenant</Texte>}
       {NODES.map((n, i) => (
         <Texte key={n} x={(caseX(4 * i) + caseX(4 * i + 3)) / 2} y={77} textAnchor="middle" fill={GRIS}>
           cases de {n}

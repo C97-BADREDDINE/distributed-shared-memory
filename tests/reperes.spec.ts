@@ -90,6 +90,18 @@ test("chaque lien de Repères ouvre son instant", async ({ page }) => {
   expect(fautes).toEqual([]);
 });
 
+/** Plus grand écart de couleur entre deux images, sur 255. */
+const ecartMax = (page: Page, a: Buffer, b: Buffer) =>
+  page.evaluate(async (images) => {
+    const [p, q] = await Promise.all(images.map(async (i) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${i}`)).blob());
+      const toile = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+      toile.drawImage(image, 0, 0);
+      return toile.getImageData(0, 0, image.width, image.height).data;
+    })) as [Uint8ClampedArray, Uint8ClampedArray];
+    return p.length === q.length ? p.reduce((m, x, i) => Math.max(m, Math.abs(x - q[i]!)), 0) : 255;
+  }, [a.toString("base64"), b.toString("base64")]);
+
 test("aller à Repères et revenir garde l'instant, l'onglet, le filtre et l'inspection", async ({ page }) => {
   await ouvrir(page, 30575);
   await page.getByRole("tab", { name: "Filtre" }).click();
@@ -97,7 +109,8 @@ test("aller à Repères et revenir garde l'instant, l'onglet, le filtre et l'ins
   await page.locator("[data-cellule='N6 20']").click();
   const lacher = () => page.evaluate(() => (document.activeElement as HTMLElement).blur());
   await lacher();
-  const avant = await page.screenshot();
+  const contenu = () => simulation(page).evaluate((e) => e.innerHTML);
+  const [avant, texteAvant] = [await page.screenshot(), await contenu()];
   for (const retour of ["lien", "navigateur"]) {
     await page.getByRole("link", { name: /^Repères/ }).press("Enter");
     await expect(page.getByRole("heading", { name: "Repères", level: 1 })).toBeFocused();
@@ -115,7 +128,9 @@ test("aller à Repères et revenir garde l'instant, l'onglet, le filtre et l'ins
     await expect(page.getByRole("tab", { name: "Filtre : 17 types sur 18" })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("link", { name: /^Repères/ })).toBeFocused();
     await lacher();
-    expect((await page.screenshot()).equals(avant), `même image au retour par le ${retour}`).toBe(true);
+    expect(await contenu(), `même contenu au retour par le ${retour}`).toBe(texteAvant);
+    // Le navigateur ne lisse pas toujours les bords de la même façon : quelques pixels changent de 5 sur 255.
+    expect(await ecartMax(page, avant, await page.screenshot()), `même image au retour par le ${retour}`).toBeLessThanOrEqual(8);
   }
 });
 
@@ -207,7 +222,7 @@ test("polices illisibles : la page s'ouvre avec celles du système, sans nom hor
       return touche || texte.right > a.right + 1 || a.right > 441 ? [e.textContent] : [];
     });
   });
-  expect(await page.locator("[data-nom]").count()).toBeGreaterThan(2);
+  expect(await page.locator("[data-nom]").count()).toBe(2);
   expect(fautes).toEqual([]);
 });
 

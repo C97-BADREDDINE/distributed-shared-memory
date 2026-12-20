@@ -5,7 +5,7 @@ import { instant } from "../../layout/format.ts";
 import type { Selection } from "../../layout/inspect.ts";
 import { journalDe, TOUS, visible } from "../../layout/journal.ts";
 import type { Filtre, Ligne } from "../../layout/journal.ts";
-import { GAUCHE, MAINTENANT } from "../../layout/rows.ts";
+import { GAUCHE, MEMOIRE_X } from "../../layout/rows.ts";
 import type { Rangs } from "../../layout/rows.ts";
 import type { Scene } from "../../layout/scene.ts";
 import { Arrow } from "../arrow.tsx";
@@ -69,7 +69,7 @@ export const Journal = memo(function Journal({
   return (
     <div
       ref={boite} className="absolute overflow-y-auto [scrollbar-width:thin]"
-      style={{ left: u(GAUCHE - 6), top: u(HAUT), width: u(MAINTENANT - GAUCHE + 10), height: u(rangs.bas - HAUT) }}
+      style={{ left: u(GAUCHE - 6), top: u(HAUT), width: u(MEMOIRE_X - GAUCHE + 10), height: u(rangs.bas - HAUT) }}
     >
       <Table role="grid" aria-label="Journal : instant, règle, message, trajet" aria-rowcount={lignes.length} className="relative block text-small">
         <TableBody className="block" role="rowgroup">

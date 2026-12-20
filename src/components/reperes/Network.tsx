@@ -1,7 +1,8 @@
 import { trace } from "../../data/site.ts";
 import { MODULES } from "../../engine/types.ts";
 import { nomModule } from "../../layout/format.ts";
-import { boiteDe, epaisseur, etiquettesDe, liensDe, PLACES, RESEAU } from "../../layout/reperes.ts";
+import { epaisseur, etiquettesDe, liensDe, PLACES, RESEAU } from "../../layout/reperes.ts";
+import { boiteDe } from "../../layout/rows.ts";
 import { ENCRE, GRIS, LIGNE, PAPIER, Texte, u } from "../simulation/plan.tsx";
 
 const liens = liensDe(trace);

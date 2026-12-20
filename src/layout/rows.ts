@@ -5,13 +5,13 @@ import type { ModuleId } from "../engine/types.ts";
 export const PAGE = 1352;
 export const GAUCHE = 24;
 export const DROITE = 1350;
-/** Abscisse du trait « maintenant ». */
-export const MAINTENANT = 440;
+/** Bord droit du diagramme, bord gauche de la mémoire. */
+export const MEMOIRE_X = 440;
 export const REGLE_X = 790;
 export const HAUTEUR_MIN = 630;
 /** Haut du diagramme et de la mémoire, sous les onglets. */
 export const HAUT = 88;
-/** Centre des instants du diagramme et des numéros de case. */
+/** Centre des numéros de case. */
 export const ENTETE_Y = 107;
 
 export interface Rangs {
@@ -19,7 +19,7 @@ export interface Rangs {
   /** Centre de chaque rang. */
   y: Record<ModuleId, number>;
   cellule: number;
-  /** Bas de la mémoire et du trait « maintenant ». */
+  /** Bas de la mémoire. */
   bas: number;
   /** Les noms de messages ne descendent jamais plus bas. */
   basNoms: number;
@@ -37,6 +37,9 @@ export function rangs(hauteur: number): Rangs {
   const legende = bas + 5 + 0.17 * plus;
   return { hauteur, y, cellule: pas - 10, bas, basNoms: legende - 3, legende, barre: hauteur - 89 };
 }
+
+/** Boîte d'un module dans le diagramme et dans Repères. */
+export const boiteDe = (m: ModuleId): [largeur: number, hauteur: number] => (m === "S" ? [84, 30] : [40, 30]);
 
 export const CASE_LARGEUR = 32;
 const CASE_PAS = 34;

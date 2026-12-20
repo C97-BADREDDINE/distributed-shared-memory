@@ -2,6 +2,14 @@
 
 Rejoue pas à pas, dans le navigateur, une simulation de mémoire partagée distribuée (DSM) enregistrée sous OMNeT++.
 
+Migration de la case 20 vers N3, à 30,6 s :
+
+![Diagramme circulaire et mémoire à 30,6 s](docs/migration.png)
+
+N6 remplace N5 en panne, à 75,1 s :
+
+![Diagramme circulaire et mémoire à 75,1 s](docs/reprise.png)
+
 | Commande | Effet |
 |---|---|
 | `npm install --ignore-scripts` | Installe les outils, une seule fois |
@@ -14,6 +22,6 @@ Pour montrer le site : ouvrir `dist/index.html` par double-clic. Il ne dépend d
 
 Pour ouvrir un instant précis : ajouter `#t=30.6` à l'adresse.
 
-Les images de `tests/references` ne sont comparables que sur l'ordinateur qui les a faites.
+Les images de `tests/references` ne sont comparables que sur l'ordinateur qui les a faites : elles ne sont pas dans ce dépôt. Après un clonage, la commande ci-dessus les crée.
 
 Certains tests comparent le site au brouillon des légendes et à l'enregistrement d'origine, dans deux dossiers voisins, `checkpoint-3` et `recording`, qui ne sont pas dans ce dépôt. Sans eux, ces tests échouent ; le site se construit et fonctionne normalement.
